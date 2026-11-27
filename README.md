@@ -7,6 +7,7 @@ Ce que ça fait:
 - Installe un **accueil épuré** (projet open source [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv)) avec Netflix, YouTube, Disney+ et Prime Video dans le dock.
 - Thème **verre dépoli**: boutons du haut en icônes seules, fond d'écran qui change **jour / nuit** selon le soleil.
 - **Écran de veille**: grande horloge + date centrées sur le fond.
+- Les touches **Netflix, YouTube et Prime Video** de la télécommande continuent de fonctionner.
 - **Sauvegarde automatique** avant toute modification, et un script pour **tout remettre comme avant**.
 
 Le **Play Store**, Chromecast et AirPlay restent disponibles.
@@ -42,12 +43,13 @@ cd tcl-googletv-liquid-glass
 ```bash
 ./restore.sh 192.168.1.50
 ```
-Il réactive les apps, remet l'ancien accueil, retire le thème et le lanceur, et rétablit les animations et l'écran de veille d'origine. Redémarre ensuite la télé.
+Il remet les touches de la télécommande, réactive les apps, remet l'ancien accueil, retire le thème et le lanceur, et rétablit les animations et l'écran de veille d'origine. Redémarre ensuite la télé.
 Avant une **revente**, fais en plus une réinitialisation d'usine (Réglages > Système > À propos > Réinitialiser).
 
 Les sauvegardes sont dans `backup-…/`: **garde-les et ne les publie jamais** (infos propres à ta télé).
 
 ## Limites à connaître
+- Touches de la télécommande: les codes sont ceux d'une TCL récente (vérifiés avec la vraie télécommande sur une 65C845). Après un redémarrage ou une mise à jour de la télé, si elles ne répondent plus, relance `./setup.sh`. Les autres touches propres à TCL (et parfois la roue des réglages) ne sont pas traitées.
 - Liste d'apps établie pour un **TCL 65C845**; d'autres modèles ont d'autres noms de paquets: les absents sont ignorés, mais vérifie `debloat-tcl.txt`.
 - La télé a peu de RAM (≈ 2,4 Go): les apps restent lentes à s'ouvrir si le Wi-Fi est en **2,4 GHz**; préfère le **5 GHz** ou l'Ethernet.
 - Le fond de nuit n'est pas progressif: l'image change d'un coup.

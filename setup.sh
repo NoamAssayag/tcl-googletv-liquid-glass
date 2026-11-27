@@ -86,6 +86,8 @@ TV_HOST="$TV_IP" tools/theme.sh "$THEME"
 echo "== 7/7 Écran de veille (horloge sur le fond) et animations"
 a "settings put secure screensaver_components $LAUNCHER_PKG/$LAUNCHER_PKG.ClockDream"
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do a "settings put global $s 0.5"; done
+echo "Touches Netflix / YouTube / Prime Video de la télécommande"
+python3 "$KIT_DIR/remote_keys.py" apply "$TV" "$BK"
 a "input keyevent KEYCODE_HOME"
 echo
 echo "Terminé. Pour tout remettre comme avant: ./restore.sh $TV_IP"

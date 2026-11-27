@@ -10,6 +10,9 @@ BK="${2:-$(cat "$KIT_DIR/.dernier-backup" 2>/dev/null || true)}"
 # thème (retire les fichiers du thème sur la télé)
 if [ -x "$KIT_DIR/cleanyourtv/tools/theme.sh" ]; then (cd "$KIT_DIR/cleanyourtv" && TV_HOST="$TV_IP" tools/theme.sh --reset) || true; fi
 
+# touches de la télécommande
+python3 "$KIT_DIR/remote_keys.py" restore "$TV" "$BK" || echo "touches: à vérifier"
+
 # réactive les apps
 if [ -f "$BK/disabled_by_us.txt" ]; then
   while read -r pkg _; do case "$pkg" in ''|\#*) continue ;; esac; echo "réactive $pkg"; a "pm enable $pkg" >/dev/null 2>&1; done < "$BK/disabled_by_us.txt"
